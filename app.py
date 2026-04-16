@@ -1,6 +1,6 @@
 import database
 from database import get_best_preparation_for_bean
-
+#test
 
 MENU_PROMPT = """-- Beanjamin Nutanyahu --
 
