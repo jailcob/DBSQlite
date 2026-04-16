@@ -1,8 +1,13 @@
 import sqlite3
 
+DELETE_BEAN_BY_NAME = "DELETE FROM beans WHERE name = ?;"
+DELETE_BEAN_BY_ID = "DELETE FROM beans WHERE id = ?;"
+
 CREATE_BEANS_TABLE = "CREATE TABLE IF NOT EXISTS beans (id INTEGER PRIMARY KEY, name TEXT, method TEXT, rating INTEGER)"
 
 INSERT_BEAN = "INSERT INTO beans (name, method, rating) VALUES (?, ?, ?);"
+
+GET_BEANS_BY_RATING_RANGE = "SELECT * FROM beans WHERE rating BETWEEN ? AND ?;"
 
 GET_ALL_BEANS = "SELECT * FROM beans;"
 GET_BEANS_BY_NAME = "SELECT * FROM beans WHERE name = ?;"
@@ -41,3 +46,18 @@ def get_best_preparation_for_bean(connection, name):
     with connection:
         return connection.execute(GET_BEST_PREPARATION_FOR_BEAN, (name,)).fetchone()
 
+def delete_bean_by_name(connection, name):
+    with connection:
+        connection.execute(DELETE_BEAN_BY_NAME, (name,))
+
+
+def delete_bean_by_id(connection, bean_id):
+    with connection:
+        connection.execute(DELETE_BEAN_BY_ID, (bean_id,))
+
+def get_beans_by_rating_range(connection, min_rating, max_rating):
+    with connection:
+        return connection.execute(
+            GET_BEANS_BY_RATING_RANGE,
+            (min_rating, max_rating)
+        ).fetchall()
